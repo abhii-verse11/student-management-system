@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | StudentDesk{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome"><div><p class="eyebrow">OVERVIEW</p><h2>Welcome back!</h2><p>Manage student records from one simple dashboard.</p></div><a class="btn primary" href="{{ url_for('main.add_student') }}">＋ Add Student</a></section>
+<section class="stats">
+  <article class="stat"><span>Total Students</span><strong>{{ stats.get('total', 0) or 0 }}</strong><small>Registered records</small></article>
+  <article class="stat"><span>Courses</span><strong>{{ stats.get('courses', 0) or 0 }}</strong><small>Distinct courses</small></article>
+  <article class="stat"><span>First Year</span><strong>{{ stats.get('first_year', 0) or 0 }}</strong><small>First-year students</small></article>
+</section>
+<section class="panel"><div class="panel-head"><div><h3>Recently Added Students</h3><p>Latest student records in the database</p></div><a href="{{ url_for('main.students') }}">View all →</a></div>
+{% if recent %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Year</th></tr></thead><tbody>{% for s in recent %}<tr><td>#{{ s.id }}</td><td><b>{{ s.name }}</b></td><td>{{ s.email }}</td><td>{{ s.course }}</td><td>{{ s.year }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No student records yet. Add your first student to get started.</div>{% endif %}
+</section>
+{% endblock %}

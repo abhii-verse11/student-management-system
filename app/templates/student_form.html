@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | StudentDesk{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="panel form-panel"><div class="panel-head"><div><h3>Student Information</h3><p>Enter the student's details below</p></div></div>
+<form method="post" class="student-form">
+<label>Full Name *<input name="name" maxlength="100" required value="{{ request.form.get('name', student.name if student else '') }}"></label>
+<label>Email Address *<input type="email" name="email" maxlength="150" required value="{{ request.form.get('email', student.email if student else '') }}"></label>
+<label>Course / Department *<input name="course" maxlength="100" required placeholder="e.g. Computer Science" value="{{ request.form.get('course', student.course if student else '') }}"></label>
+<label>Academic Year *<select name="year" required>{% set selected_year = request.form.get('year', student.year|string if student else '') %}<option value="">Select year</option>{% for y in range(1,9) %}<option value="{{ y }}" {% if selected_year == y|string %}selected{% endif %}>Year {{ y }}</option>{% endfor %}</select></label>
+<label>Phone Number<input name="phone" maxlength="20" value="{{ request.form.get('phone', student.phone if student else '') }}"></label>
+<div class="form-actions"><a class="btn light" href="{{ url_for('main.students') }}">Cancel</a><button class="btn primary" type="submit">Save Student</button></div>
+</form></section>
+{% endblock %}

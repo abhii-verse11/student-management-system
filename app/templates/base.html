@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Student Management System{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span>S</span><div><b>StudentDesk</b><small>Management Portal</small></div></div>
+  <nav>
+    <a href="{{ url_for('main.dashboard') }}" class="{% if request.endpoint == 'main.dashboard' %}active{% endif %}">▦ &nbsp; Dashboard</a>
+    <a href="{{ url_for('main.students') }}" class="{% if request.endpoint == 'main.students' %}active{% endif %}">♙ &nbsp; Students</a>
+    <a href="{{ url_for('main.add_student') }}">＋ &nbsp; Add Student</a>
+  </nav>
+  <div class="side-note">Student records<br><small>Organized and accessible</small></div>
+</aside>
+<main class="main">
+  <header class="top"><div><small>STUDENT ADMINISTRATION</small><h1>{% block heading %}Dashboard{% endblock %}</h1></div><span class="admin">Admin Portal</span></header>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category,message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+  <footer>StudentDesk · Student Management System</footer>
+</main>
+</body></html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Students | StudentDesk{% endblock %}
+{% block heading %}Students{% endblock %}
+{% block content %}
+<section class="panel">
+<div class="panel-head"><div><h3>Student Directory</h3><p>Search, update or remove student records</p></div><a class="btn primary" href="{{ url_for('main.add_student') }}">＋ Add Student</a></div>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Search by ID, name, email or course"><button class="btn dark">Search</button>{% if query %}<a class="btn light" href="{{ url_for('main.students') }}">Clear</a>{% endif %}</form>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Year</th><th>Phone</th><th>Actions</th></tr></thead><tbody>{% for s in students %}<tr><td>#{{ s.id }}</td><td><b>{{ s.name }}</b><small class="sub">{{ s.email }}</small></td><td>{{ s.course }}</td><td>{{ s.year }}</td><td>{{ s.phone or '—' }}</td><td class="actions"><a href="{{ url_for('main.edit_student', student_id=s.id) }}">Edit</a><form method="post" action="{{ url_for('main.delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student record?')"><button class="delete">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No matching student records found.</div>{% endif %}
+</section>
+{% endblock %}
